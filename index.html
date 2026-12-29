@@ -72,3 +72,645 @@ header{
  font-size:12px;
  color:#c0cad4;
  margin-bottom:7px;
+ letter-spacing:.4px;
+}
+
+.row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+}
+
+.small{
+ font-size:12px;
+ color:#b8c5d0;
+}
+
+.big{
+ font-size:24px;
+ font-weight:bold;
+ font-variant-numeric:tabular-nums;
+}
+
+.meters{
+ display:flex;
+ gap:8px;
+}
+
+.meter{
+ flex:1;
+ min-width:0;
+ background:#090b0d;
+ border:2px solid #08090b;
+ border-radius:6px;
+ padding:3px;
+ box-shadow:0 0 7px #ffc36a33;
+}
+
+.meter svg{
+ display:block;
+ width:100%;
+ height:auto;
+}
+
+.meter-name{
+ text-align:center;
+ font-size:12px;
+ color:white;
+ padding:3px;
+}
+
+.vu-needle{
+ transform-origin:110px 112px;
+ transition:transform .15s ease-out;
+}
+
+.bar{
+ height:12px;
+ background:#090c10;
+ border:1px solid #7b8791;
+ border-radius:10px;
+ overflow:hidden;
+ margin:10px 0;
+}
+
+.fill{
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#18a95b,#78ffa7);
+ box-shadow:0 0 7px #4dff8b;
+}
+
+.track-title{
+ font-size:20px;
+ margin:10px 0;
+ font-weight:500;
+}
+
+input[type=range]{
+ width:100%;
+ accent-color:#36bfff;
+ cursor:pointer;
+}
+
+.counter{
+ display:inline-flex;
+ align-items:center;
+ background:#07090c;
+ border:1px solid #525b65;
+ border-radius:6px;
+ padding:6px 8px;
+ font:23px monospace;
+ letter-spacing:1px;
+ color:#f0f1f3;
+ font-variant-numeric:tabular-nums;
+}
+
+button{
+ font-family:inherit;
+ cursor:pointer;
+ touch-action:manipulation;
+}
+
+button:focus-visible,
+input:focus-visible{
+ outline:3px solid #52c8ff;
+ outline-offset:2px;
+}
+
+.speed{
+ display:flex;
+ gap:6px;
+ margin-top:9px;
+}
+
+.speed button{
+ flex:1;
+ min-width:0;
+ padding:9px 3px;
+ color:#e7edf4;
+ background:linear-gradient(#343c45,#171c22);
+ border:1px solid #73808b;
+ border-radius:8px;
+ font-size:12px;
+}
+
+.speed button.active{
+ background:linear-gradient(#12689f,#102e48);
+ border-color:#43c4ff;
+ box-shadow:0 0 7px #26a9ff88;
+}
+
+.transport{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:6px;
+}
+
+.transport button{
+ height:65px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:5px;
+ border:1px solid #87919b;
+ border-radius:10px;
+ background:linear-gradient(#40474f,#1b2026);
+ box-shadow:
+ inset 0 1px #ffffff66,
+ 0 3px 5px #000a;
+}
+
+.transport button.active{
+ border-color:#66efad;
+ background:linear-gradient(#234b3a,#15271f);
+}
+
+.transport svg{
+ width:31px;
+ height:31px;
+ fill:#e8edf2;
+ filter:drop-shadow(0 2px 2px #000);
+}
+
+.transport #play svg{
+ fill:#58ff77;
+ filter:drop-shadow(0 0 7px #34ff55);
+}
+
+.transport button:active{
+ transform:translateY(2px);
+}
+
+.extra{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:7px;
+ margin-top:9px;
+}
+
+.extra button{
+ min-height:45px;
+ padding:7px 3px;
+ font-size:12px;
+ color:#e9edf2;
+ border:1px solid #737f8a;
+ border-radius:9px;
+ background:linear-gradient(#39414a,#191e24);
+}
+
+.extra button.active{
+ border-color:#4ce6a5;
+ box-shadow:inset 0 0 8px #31d88a44;
+}
+
+.track-list button{
+ width:100%;
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ padding:10px 9px;
+ margin:4px 0;
+ text-align:left;
+ color:#e7edf4;
+ background:linear-gradient(#222a32,#151b21);
+ border:1px solid #3e4a55;
+ border-radius:6px;
+ font-size:13px;
+}
+
+.track-list button.selected{
+ background:linear-gradient(#1979c1,#0b4b85);
+ border-color:#52c4ff;
+}
+
+.track-list button span:last-child{
+ white-space:nowrap;
+}
+
+footer{
+ padding:7px 3px 20px;
+ font-size:11px;
+ line-height:1.5;
+ color:#9daab7;
+}
+
+@media(max-width:360px){
+ .app{padding:7px}
+ .panel{padding:8px}
+ .logo{font-size:25px}
+ .logo span{font-size:14px}
+ .big{font-size:20px}
+ .counter{font-size:20px}
+ .transport button{height:57px}
+ .transport svg{width:26px;height:26px}
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+
+<header>
+ <div class="logo">AKAI <span>GX-635D</span></div>
+ <div class="status">
+  <strong>Remote Control</strong><br>
+  <span style="color:#ffc65a">●</span> Demo Mode
+ </div>
+</header>
+
+<section class="panel">
+ <div class="meters">
+
+  <div class="meter">
+   <svg viewBox="0 0 220 130" aria-label="Left VU meter">
+    <defs>
+     <linearGradient id="amberL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe5b0"/>
+      <stop offset=".65" stop-color="#edbc78"/>
+      <stop offset="1" stop-color="#bd7c3c"/>
+     </linearGradient>
+    </defs>
+    <rect width="220" height="130" rx="5" fill="url(#amberL)"/>
+    <g id="scaleL"></g>
+    <line id="vuL" class="vu-needle"
+      x1="110" y1="112" x2="110" y2="26"
+      stroke="#29190d" stroke-width="1.7"/>
+    <circle cx="110" cy="112" r="3" fill="#24170f"/>
+    <text x="110" y="92" text-anchor="middle"
+      font-size="16" font-weight="bold" fill="#302014">VU</text>
+   </svg>
+   <div class="meter-name">L</div>
+  </div>
+
+  <div class="meter">
+   <svg viewBox="0 0 220 130" aria-label="Right VU meter">
+    <defs>
+     <linearGradient id="amberR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe5b0"/>
+      <stop offset=".65" stop-color="#edbc78"/>
+      <stop offset="1" stop-color="#bd7c3c"/>
+     </linearGradient>
+    </defs>
+    <rect width="220" height="130" rx="5" fill="url(#amberR)"/>
+    <g id="scaleR"></g>
+    <line id="vuR" class="vu-needle"
+      x1="110" y1="112" x2="110" y2="26"
+      stroke="#29190d" stroke-width="1.7"/>
+    <circle cx="110" cy="112" r="3" fill="#24170f"/>
+    <text x="110" y="92" text-anchor="middle"
+      font-size="16" font-weight="bold" fill="#302014">VU</text>
+   </svg>
+   <div class="meter-name">R</div>
+  </div>
+
+ </div>
+</section>
+
+<section class="panel">
+ <div class="label">TAPE USAGE</div>
+ <div class="row">
+  <strong class="big" id="usage">0.0 / 1110 m</strong>
+  <span class="small" id="percent">0.0%</span>
+ </div>
+ <div class="bar"><div class="fill" id="fill"></div></div>
+ <div class="row small">
+  <span id="remaining">Remaining: 1110 m</span>
+  <span id="remainingTime">97 min left</span>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="row">
+  <span class="label">CURRENT TRACK</span>
+  <span class="small" id="trackNumber">1 / 5</span>
+ </div>
+ <div class="track-title" id="trackTitle">01. A Kind of Magic</div>
+ <input type="range" id="seek" min="0" max="323" value="0"
+   aria-label="Playback position">
+ <div class="row small">
+  <span id="elapsed">00:00</span>
+  <span id="duration">05:23</span>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="row">
+  <div>
+   <div class="label">TAPE COUNTER</div>
+   <div class="counter" id="counter">0000.0 m</div>
+  </div>
+  <div style="text-align:right">
+   <div class="label">TAPE SPEED</div>
+   <span id="speedText">19 cm/s</span>
+  </div>
+ </div>
+ <div class="speed">
+  <button id="speed19" class="active">19 cm/s</button>
+  <button id="speed95">9.5 cm/s</button>
+  <button id="reset">Reset</button>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="label">TRANSPORT CONTROLS</div>
+
+ <div class="transport">
+  <button id="rewind" aria-label="Rewind">
+   <svg viewBox="0 0 40 40">
+    <path d="M20 7 L3 20 L20 33 Z M37 7 L20 20 L37 33 Z"/>
+   </svg>
+  </button>
+
+  <button id="stop" aria-label="Stop">
+   <svg viewBox="0 0 40 40">
+    <rect x="8" y="8" width="24" height="24"/>
+   </svg>
+  </button>
+
+  <button id="play" aria-label="Play">
+   <svg viewBox="0 0 40 40">
+    <path d="M10 5 L35 20 L10 35 Z"/>
+   </svg>
+  </button>
+
+  <button id="pause" aria-label="Pause">
+   <svg viewBox="0 0 40 40">
+    <rect x="9" y="7" width="8" height="26"/>
+    <rect x="23" y="7" width="8" height="26"/>
+   </svg>
+  </button>
+
+  <button id="forward" aria-label="Fast forward">
+   <svg viewBox="0 0 40 40">
+    <path d="M3 7 L20 20 L3 33 Z M20 7 L37 20 L20 33 Z"/>
+   </svg>
+  </button>
+ </div>
+
+ <div class="extra">
+  <button id="record">● Record</button>
+  <button id="reverse">↔ Reverse</button>
+  <button id="auto">∞ Auto Reverse</button>
+ </div>
+
+ <p class="small" id="state" aria-live="polite">
+  Stopped · Simulation
+ </p>
+</section>
+
+<section class="panel">
+ <div class="row">
+  <span class="label">TRACK LIST · SIDE A</span>
+  <span class="small">5 tracks</span>
+ </div>
+ <div class="track-list" id="trackList"></div>
+</section>
+
+<footer>
+ Interactive demonstration only.
+ No physical AKAI GX-635D is connected.
+ Tape position, track selection and VU levels are simulated.
+</footer>
+
+</main>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const tracks=[
+ ["A Kind of Magic",323],
+ ["Money for Nothing",249],
+ ["Hotel California",391],
+ ["Sultans of Swing",348],
+ ["Brothers in Arms",419]
+];
+
+let track=0;
+let position=0;
+let mode="stop";
+let speed=19;
+let reverse=false;
+let auto=false;
+let record=false;
+let counterZero=0;
+let last=performance.now();
+
+const total=tracks.reduce((sum,item)=>sum+item[1],0);
+
+function formatTime(value){
+ value=Math.max(0,Math.floor(value));
+ return String(Math.floor(value/60)).padStart(2,"0")
+ +":"+String(value%60).padStart(2,"0");
+}
+
+function absolutePosition(){
+ let result=position;
+ for(let i=0;i<track;i++)result+=tracks[i][1];
+ return result;
+}
+
+function setAbsolute(value){
+ value=Math.max(0,Math.min(total,value));
+ let start=0;
+ for(let i=0;i<tracks.length;i++){
+  if(value<=start+tracks[i][1]||i===tracks.length-1){
+   track=i;
+   position=value-start;
+   return;
+  }
+  start+=tracks[i][1];
+ }
+}
+
+function createScales(){
+ const ns="http://www.w3.org/2000/svg";
+ const values=["-20","-10","-7","-5","-3","-1","0","+1","+3","+5"];
+
+ for(const side of ["L","R"]){
+  const group=$("scale"+side);
+
+  values.forEach((value,i)=>{
+   const angle=(-68+i*136/9)*Math.PI/180;
+   const cx=110,cy=112;
+
+   const x1=cx+84*Math.sin(angle);
+   const y1=cy-84*Math.cos(angle);
+   const x2=cx+73*Math.sin(angle);
+   const y2=cy-73*Math.cos(angle);
+
+   const tick=document.createElementNS(ns,"line");
+   tick.setAttribute("x1",x1);
+   tick.setAttribute("y1",y1);
+   tick.setAttribute("x2",x2);
+   tick.setAttribute("y2",y2);
+   tick.setAttribute("stroke",i>=7?"#bc2424":"#2a2018");
+   tick.setAttribute("stroke-width","2");
+   group.appendChild(tick);
+
+   const label=document.createElementNS(ns,"text");
+   label.setAttribute("x",cx+100*Math.sin(angle));
+   label.setAttribute("y",cy-100*Math.cos(angle)+3);
+   label.setAttribute("text-anchor","middle");
+   label.setAttribute("font-size","9");
+   label.setAttribute("font-weight","bold");
+   label.setAttribute("fill",i>=7?"#b21f1f":"#2b2016");
+   label.textContent=value;
+   group.appendChild(label);
+  });
+ }
+}
+
+function updateMeters(){
+ const level=mode==="play"?Math.random():0;
+ const left=-58+level*100;
+ const right=-55+(level*.85+Math.random()*.1)*100;
+
+ $("vuL").style.transform="rotate("+left+"deg)";
+ $("vuR").style.transform="rotate("+right+"deg)";
+}
+
+function render(){
+ const used=Math.min(1110,absolutePosition()*speed/100);
+ const percent=used/1110*100;
+
+ $("usage").textContent=used.toFixed(1)+" / 1110 m";
+ $("percent").textContent=percent.toFixed(1)+"%";
+ $("fill").style.width=percent+"%";
+
+ $("remaining").textContent=
+  "Remaining: "+(1110-used).toFixed(1)+" m";
+
+ $("remainingTime").textContent=
+  Math.floor((1110-used)*100/speed/60)+" min left";
+
+ $("counter").textContent=
+  Math.max(0,used-counterZero).toFixed(1).padStart(6,"0")+" m";
+
+ $("trackNumber").textContent=(track+1)+" / "+tracks.length;
+ $("trackTitle").textContent=
+  String(track+1).padStart(2,"0")+". "+tracks[track][0];
+
+ $("seek").max=tracks[track][1];
+ $("seek").value=position;
+ $("elapsed").textContent=formatTime(position);
+ $("duration").textContent=formatTime(tracks[track][1]);
+
+ $("speedText").textContent=speed+" cm/s";
+ $("speed19").classList.toggle("active",speed===19);
+ $("speed95").classList.toggle("active",speed===9.5);
+
+ ["play","pause","rewind","forward"].forEach(id=>{
+  $(id).classList.toggle("active",mode===id);
+ });
+
+ $("reverse").classList.toggle("active",reverse);
+ $("auto").classList.toggle("active",auto);
+ $("record").classList.toggle("active",record);
+
+ const states={
+  stop:"Stopped",
+  play:"Playing",
+  pause:"Paused",
+  rewind:"Rewinding",
+  forward:"Fast forwarding"
+ };
+
+ $("state").textContent=states[mode]+" · Simulation";
+
+ const list=$("trackList");
+ list.replaceChildren();
+
+ tracks.forEach((item,i)=>{
+  const button=document.createElement("button");
+  button.className=i===track?"selected":"";
+
+  const name=document.createElement("span");
+  name.textContent=
+   String(i+1).padStart(2,"0")+". "+item[0];
+
+  const time=document.createElement("span");
+  time.textContent=formatTime(item[1]);
+
+  button.append(name,time);
+
+  button.onclick=()=>{
+   track=i;
+   position=0;
+   mode="play";
+   render();
+  };
+
+  list.appendChild(button);
+ });
+}
+
+$("seek").oninput=event=>{
+ position=Number(event.target.value)||0;
+ render();
+};
+
+["play","stop","pause","rewind","forward"].forEach(id=>{
+ $(id).onclick=()=>{
+  mode=id;
+  render();
+ };
+});
+
+$("speed19").onclick=()=>{speed=19;render()};
+$("speed95").onclick=()=>{speed=9.5;render()};
+
+$("reset").onclick=()=>{
+ counterZero=absolutePosition()*speed/100;
+ render();
+};
+
+$("reverse").onclick=()=>{
+ reverse=!reverse;
+ render();
+};
+
+$("auto").onclick=()=>{
+ auto=!auto;
+ render();
+};
+
+$("record").onclick=()=>{
+ record=!record;
+ render();
+};
+
+setInterval(()=>{
+ const now=performance.now();
+ const dt=Math.min(.5,(now-last)/1000);
+ last=now;
+
+ if(["play","rewind","forward"].includes(mode)){
+  const direction=mode==="rewind"?-1:(reverse?-1:1);
+  const rate=mode==="play"?1:12;
+
+  let next=absolutePosition()+dt*direction*rate;
+
+  if(next<0||next>total){
+   next=Math.max(0,Math.min(total,next));
+   if(auto&&mode==="play")reverse=!reverse;
+   else mode="stop";
+  }
+
+  setAbsolute(next);
+ }
+
+ updateMeters();
+ render();
+},250);
+
+createScales();
+render();
+updateMeters();
+</script>
+
+</body>
+</html>
