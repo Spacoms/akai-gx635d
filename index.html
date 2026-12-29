@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101317">
+<title>AKAI GX-635D Remote</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0e;color:#eee;font-family:Arial,sans-serif}
+.app{max-width:420px;margin:auto;padding:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 15px}
+.logo{font:bold 29px Georgia;color:#ed4045}
+.logo span{font: bold 18px Arial;color:#ddd}
+.status{text-align:right;font-size:12px;color:#aeb8c2}
+.panel{background:linear-gradient(140deg,#2a3037,#101318);
+border:1px solid #626970;border-radius:13px;padding:13px;margin-bottom:12px;
+box-shadow:inset 0 1px #ffffff33,0 3px 8px #0009}
+.label{color:#b9c5d0;font-size:12px;letter-spacing:1px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.meters{display:flex;gap:10px}
+.meter{flex:1;min-width:0;background:linear-gradient(#f4d8a5,#c68b47);
+color:#30200e;border:4px solid #090a0c;border-radius:6px;text-align:center;padding:8px 3px}
+.scale{font-size:10px;white-space:nowrap}
+.needle{height:30px;position:relative;overflow:hidden}
+.needle:after{content:"";position:absolute;left:50%;bottom:-10px;
+width:2px;height:43px;background:#43220c;transform-origin:bottom;
+transform:rotate(var(--angle,-25deg))}
+.meter b{font-size:13px}
+.big{font-size:25px;font-weight:bold}
+.small{font-size:12px;color:#b4c0cc}
+.bar{height:12px;background:#090b0d;border:1px solid #68717b;
+border-radius:10px;overflow:hidden;margin:12px 0}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#18a95b,#66f6a0)}
+.title{font-size:21px;margin:12px 0}
+input[type=range]{width:100%;accent-color:#35bfff}
+.counter{font:25px monospace;background:#080a0c;padding:8px;
+border-radius:6px;letter-spacing:1px}
+.buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+button{background:linear-gradient(#424950,#181d22);color:white;
+border:1px solid #77818c;border-radius:9px;padding:10px 5px;
+cursor:pointer;touch-action:manipulation}
+.buttons button{font-size:23px;min-height:62px}
+button.active{background:linear-gradient(#167a58,#12402f);
+border-color:#50ffb4;color:#baffd8}
+button:focus-visible,input:focus-visible{outline:3px solid #4fc8ff}
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.extra button{font-size:12px;min-height:45px}
+.speed{display:flex;gap:7px;margin-top:10px}
+.speed button{flex:1;font-size:13px}
+.track{display:flex;justify-content:space-between;gap:8px;width:100%;
+margin:5px 0;text-align:left;padding:11px 9px;font-size:13px}
+.track.selected{background:#1468a8;border-color:#4dbfff}
+.track span:last-child{white-space:nowrap}
+footer{font-size:11px;color:#99a6b2;line-height:1.5;padding:5px}
+@media(max-width:350px){
+.app{padding:8px}.logo{font-size:24px}.logo span{font-size:15px}
+.panel{padding:10px}.big{font-size:21px}
+.buttons button{min-height:55px;font-size:20px}
+}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+<div class="logo">AKAI <span>GX-635D</span></div>
+<div class="status">Remote Control<br>🟡 Demo Mode</div>
+</header>
+
+<section class="panel">
+<div class="meters">
+<div class="meter">
+<div class="scale">-20 -10 -5 0 +3</div>
+<div class="needle" id="vuL"></div>
+<b>VU · L</b>
+</div>
+<div class="meter">
+<div class="scale">-20 -10 -5 0 +3</div>
+<div class="needle" id="vuR"></div>
+<b>VU · R</b>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<div class="label">TAPE USAGE</div>
+<div class="row">
+<strong class="big" id="usage">0.0 / 1110 m</strong>
+<span class="small" id="percent">0%</span>
+</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="row small">
+<span id="remaining">Remaining: 1110 m</span>
+<span id="remainingTime">97 min left</span>
+</div>
+</section>
+
+<section class="panel">
+<div class="row">
+<span class="label">CURRENT TRACK</span>
+<span class="small" id="trackNumber">1 / 5</span>
+</div>
+<div class="title" id="trackTitle">01. A Kind of Magic</div>
+<input type="range" id="seek" min="0" max="323" value="0"
+aria-label="Track position">
+<div class="row small">
+<span id="elapsed">00:00</span>
+<span id="duration">05:23</span>
+</div>
+</section>
+
+<section class="panel">
+<div class="row">
+<div>
+<div class="label">TAPE COUNTER</div>
+<div class="counter" id="counter">0000.0 m</div>
+</div>
+<div style="text-align:right">
+<div class="label">TAPE SPEED</div>
+<div id="speedText">19 cm/s</div>
+</div>
+</div>
+<div class="speed">
+<button id="speed19" class="active">19 cm/s</button>
+<button id="speed95">9.5 cm/s</button>
+<button id="reset">Reset</button>
+</div>
+</section>
+
+<section class="panel">
+<div class="label">TRANSPORT CONTROLS</div>
+<div class="buttons">
+<button id="rewind" aria-label="Rewind">◀◀</button>
+<button id="stop" aria-label="Stop">■</button>
+<button id="play" aria-label="Play">▶</button>
+<button id="pause" aria-label="Pause">Ⅱ</button>
+<button id="forward" aria-label="Fast forward">▶▶</button>
+</div>
+<div class="extra">
+<button id="reverse">↔ Reverse</button>
+<button id="auto">∞ Auto Reverse</button>
+<button id="record">🔴 Record</button>
+</div>
+<p class="small" id="state" aria-live="polite">Stopped · Simulation</p>
+</section>
+
+<section class="panel">
+<div class="row">
+<span class="label">TRACK LIST · SIDE A</span>
+<span class="small">5 tracks</span>
+</div>
+<div id="trackList"></div>
+</section>
+
+<footer>
+Interactive demonstration only. No physical tape deck is connected.
+Track positions, VU levels and tape readings are simulated.
+</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const tracks=[
+["A Kind of Magic",323],
+["Money for Nothing",249],
+["Hotel California",391],
+["Sultans of Swing",348],
+["Brothers in Arms",419]
+];
+
+let track=0;
+let position=0;
+let mode="stop";
+let speed=19;
+let reverse=false;
+let auto=false;
+let record=false;
+let counterZero=0;
+let last=performance.now();
+
+const total=tracks.reduce((a,t)=>a+t[1],0);
+
+function formatTime(n){
+ n=Math.max(0,Math.floor(n));
+ return String(Math.floor(n/60)).padStart(2,"0")
+ +":"+String(n%60).padStart(2,"0");
+}
+
+function absolutePosition(){
+ let n=position;
+ for(let i=0;i<track;i++)n+=tracks[i][1];
+ return n;
+}
+
+function setAbsolute(n){
+ n=Math.max(0,Math.min(total,n));
+ let start=0;
+ for(let i=0;i<tracks.length;i++){
+  if(n<=start+tracks[i][1]||i===tracks.length-1){
+   track=i;
+   position=n-start;
+   return;
+  }
+  start+=tracks[i][1];
+ }
+}
+
+function render(){
+ const used=Math.min(1110,absolutePosition()*speed/100);
+ const percent=used/1110*100;
+
+ $("usage").textContent=used.toFixed(1)+" / 1110 m";
+ $("percent").textContent=percent.toFixed(1)+"%";
+ $("fill").style.width=percent+"%";
+ $("remaining").textContent="Remaining: "+(1110-used).toFixed(1)+" m";
+ $("remainingTime").textContent=
+ Math.floor((1110-used)*100/speed/60)+" min left";
+
+ $("counter").textContent=
+ Math.max(0,used-counterZero).toFixed(1).padStart(6,"0")+" m";
+
+ $("trackNumber").textContent=(track+1)+" / "+tracks.length;
+ $("trackTitle").textContent=
+ String(track+1).padStart(2,"0")+". "+tracks[track][0];
+
+ $("seek").max=tracks[track][1];
+ $("seek").value=position;
+ $("elapsed").textContent=formatTime(position);
+ $("duration").textContent=formatTime(tracks[track][1]);
+
+ $("speedText").textContent=speed+" cm/s";
+ $("speed19").classList.toggle("active",speed===19);
+ $("speed95").classList.toggle("active",speed===9.5);
+
+ ["play","pause","rewind","forward"].forEach(id=>{
+  $(id).classList.toggle("active",mode===id);
+ });
+
+ $("reverse").classList.toggle("active",reverse);
+ $("auto").classList.toggle("active",auto);
+ $("record").classList.toggle("active",record);
+
+ const states={
+ stop:"Stopped",
+ play:"Playing",
+ pause:"Paused",
+ rewind:"Rewinding",
+ forward:"Fast forwarding"
+ };
+ $("state").textContent=states[mode]+" · Simulation";
+
+ const list=$("trackList");
+ list.replaceChildren();
+
+ tracks.forEach((item,i)=>{
+  const button=document.createElement("button");
+  button.className="track"+(i===track?" selected":"");
+  const name=document.createElement("span");
+  name.textContent=String(i+1).padStart(2,"0")+". "+item[0];
+  const time=document.createElement("span");
+  time.textContent=formatTime(item[1]);
+  button.append(name,time);
+  button.onclick=()=>{
+   track=i;
+   position=0;
+   mode="play";
+   render();
+  };
+  list.append(button);
+ });
+}
+
+$("seek").oninput=e=>{
+ position=Number(e.target.value)||0;
+ render();
+};
+
+["play","stop","pause","rewind","forward"].forEach(id=>{
+ $(id).onclick=()=>{
+  mode=id;
+  render();
+ };
+});
+
+$("speed19").onclick=()=>{speed=19;render()};
+$("speed95").onclick=()=>{speed=9.5;render()};
+$("reset").onclick=()=>{
+ counterZero=absolutePosition()*speed/100;
+ render();
+};
+$("reverse").onclick=()=>{reverse=!reverse;render()};
+$("auto").onclick=()=>{auto=!auto;render()};
+$("record").onclick=()=>{record=!record;render()};
+
+setInterval(()=>{
+ const now=performance.now();
+ const dt=Math.min(0.5,(now-last)/1000);
+ last=now;
+
+ if(["play","rewind","forward"].includes(mode)){
+  const direction=mode==="rewind"?-1:(reverse?-1:1);
+  const rate=mode==="play"?1:12;
+  let next=absolutePosition()+dt*direction*rate;
+
+  if(next<0||next>total){
+   next=Math.max(0,Math.min(total,next));
+   if(auto&&mode==="play")reverse=!reverse;
+   else mode="stop";
+  }
+  setAbsolute(next);
+ }
+
+ const level=mode==="play"?Math.random():0;
+ $("vuL").style.setProperty("--angle",(-27+level*45)+"deg");
+ $("vuR").style.setProperty("--angle",(-24+level*40)+"deg");
+ render();
+},250);
+
+render();
+</script>
+</body>
+</html>
